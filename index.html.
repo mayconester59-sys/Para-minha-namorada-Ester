@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100812"><title>117 maneiras de dizer eu te amo — Ester</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 43%,#39162e 0,#180b1a 47%,#08060b 100%);color:#fff;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 15px 30px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e6a6c3;margin-top:8px}
+h1{font-size:clamp(34px,8vw,55px);font-weight:400;margin:8px 0 4px;color:#ffe8f1;text-shadow:0 0 24px #ff83b655}
+.sub{font:13px Arial,sans-serif;color:#d9b8ca;margin:0 0 3px}
+#stage{width:min(96vw,650px);height:min(96vw,650px);min-height:310px;max-height:64vh;position:relative;margin:2px auto 0}
+#stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.stats{width:min(100%,520px);display:flex;justify-content:space-between;font:11px Arial,sans-serif;color:#e7b6cc;letter-spacing:.07em;margin:0 auto 4px}
+.stats strong{display:block;font:bold 23px Georgia,serif;color:#fff;margin-top:3px;letter-spacing:0}
+.progress{height:3px;background:#ffffff22;width:min(100%,520px);border-radius:9px;overflow:hidden;margin:4px auto 14px}.progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#e78db6,#ffe2ef)}
+button{border:1px solid #e9a9c7;background:#ffffff10;color:#ffeaf3;border-radius:30px;padding:12px 18px;font:13px Arial,sans-serif;cursor:pointer;margin:4px}
+button:active{transform:scale(.98)}.controls{display:flex;flex-wrap:wrap;justify-content:center}
+#phrase{font-size:clamp(19px,4vw,25px);color:#ffe4ef;min-height:34px;margin:10px 0 2px}#language{font:11px Arial,sans-serif;color:#d7a9bf;letter-spacing:.12em;min-height:16px}
+.message{max-width:510px;color:#f4d8e5;font-size:16px;line-height:1.6;margin:18px auto 4px;padding:0 8px}
+.foot{font:10px Arial,sans-serif;letter-spacing:.15em;color:#b88ca4;margin-top:18px}.tiny{font:10px Arial,sans-serif;color:#a9899a;margin-top:8px;max-width:480px;line-height:1.5}#musicState{font:10px Arial,sans-serif;color:#e4b4ca}
+@media(max-height:720px){main{padding-top:14px}#stage{min-height:250px}.message{margin-top:10px}}
+</style></head><body><main>
+<div class="kicker">um universo inteiro de carinho</div><h1>Para Ester <span style="color:#f2a3c5">♡</span></h1>
+<p class="sub">22.186 declarações · 117 idiomas · um só amor</p>
+<div id="stage" aria-label="Flor 3D formada por declarações de amor"></div>
+<div class="stats"><div>DECLARAÇÕES<strong>22.186</strong></div><div>IDIOMAS<strong>117 / 117</strong></div></div><div class="progress"><span></span></div>
+<div id="phrase">Eu te amo</div><div id="language">PORTUGUÊS</div>
+<div class="controls"><button id="next">♡ Outra língua</button><button id="music">♫ Tocar música</button><button id="messageBtn">Uma mensagem</button></div>
+<div id="musicState">Música desligada · toque para ouvir</div>
+<p class="message" id="message">“Em qualquer idioma, em qualquer lugar do mundo, meu coração escolheria dizer: eu te amo, Ester.”</p>
+<div class="foot">FEITO ESPECIALMENTE PARA VOCÊ · ESTER ♡</div><div class="tiny">Gire a flor arrastando o dedo. A música começa quando você tocar no botão.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+const translations=[["Português", "Eu te amo"], ["Inglês", "I love you"], ["Espanhol", "Te amo"], ["Francês", "Je t’aime"], ["Italiano", "Ti amo"], ["Alemão", "Ich liebe dich"], ["Holandês", "Ik hou van jou"], ["Africâner", "Ek is lief vir jou"], ["Albanês", "Të dua"], ["Árabe", "أنا أحبك"], ["Armênio", "Ես քեզ սիրում եմ"], ["Azerbaijano", "Mən səni sevirəm"], ["Basco", "Maite zaitut"], ["Bielorrusso", "Я цябе кахаю"], ["Bengali", "আমি তোমাকে ভালোবাসি"], ["Búlgaro", "Обичам те"], ["Catalão", "T’estimo"], ["Chinês (mandarim)", "我爱你"], ["Coreano", "사랑해"], ["Croata", "Volim te"], ["Tcheco", "Miluji tě"], ["Dinamarquês", "Jeg elsker dig"], ["Eslovaco", "Ľúbim ťa"], ["Esloveno", "Ljubim te"], ["Estoniano", "Ma armastan sind"], ["Finlandês", "Rakastan sinua"], ["Grego", "Σ’ αγαπώ"], ["Hebraico", "אני אוהב אותך"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Húngaro", "Szeretlek"], ["Islandês", "Ég elska þig"], ["Indonésio", "Aku cinta kamu"], ["Irlandês", "Tá grá agam duit"], ["Japonês", "愛してる"], ["Cazaque", "Мен сені сүйемін"], ["Quirguiz", "Мен сени сүйөм"], ["Letão", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Luxemburguês", "Ech hunn dech gär"], ["Macedônio", "Те сакам"], ["Malaio", "Saya cinta kamu"], ["Maltês", "Inħobbok"], ["Mongol", "Би чамд хайртай"], ["Nepalês", "म तिमीलाई माया गर्छु"], ["Norueguês", "Jeg elsker deg"], ["Persa", "دوستت دارم"], ["Polonês", "Kocham cię"], ["Punjabi", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Romeno", "Te iubesc"], ["Russo", "Я тебя люблю"], ["Sérvio", "Волим те"], ["Suaíli", "Nakupenda"], ["Sueco", "Jag älskar dig"], ["Tagalo", "Mahal kita"], ["Tailandês", "ฉันรักคุณ"], ["Turco", "Seni seviyorum"], ["Ucraniano", "Я тебе кохаю"], ["Urdu", "میں تم سے محبت کرتا ہوں"], ["Vietnamita", "Anh yêu em"], ["Galês", "Rwy’n dy garu di"], ["Esperanto", "Mi amas vin"], ["Georgiano", "მიყვარხარ"], ["Gujarati", "હું તને પ્રેમ કરું છું"], ["Hausa", "Ina sonki"], ["Havaiano", "Aloha wau iā ʻoe"], ["Igbo", "A hụrụ m gị n’anya"], ["Iorubá", "Mo nífẹ̀ẹ́ rẹ"], ["Somali", "Waan ku jeclahay"], ["Wolof", "Nopp naa la"], ["Twi", "Me dɔ wo"], ["Ewe", "Melɔ̃ wò"], ["Krio", "Ar lek you"], ["Crioulo da Guiné-Bissau", "N’mistiu"], ["Bretão", "Da garout a ran"], ["Galego", "Quérote"], ["Asturiano", "Quiérote"], ["Córnico", "My a’th kar"], ["Frísio", "Ik hâld fan dy"], ["Sardo", "Ti amo"], ["Córso", "Ti amu"], ["Occitano", "T’aimi"], ["Bósnio", "Volim te"], ["Árabe egípcio", "بحبك"], ["Árabe marroquino", "كنبغيك"], ["Curdo kurmanji", "Ez ji te hez dikim"], ["Pashto", "زه تا سره مینه لرم"], ["Cantonês", "我愛你"], ["Khmer", "ខ្ញុំស្រឡាញ់អ្នក"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Birmanês", "မင်းကိုချစ်တယ်"], ["Cebuano", "Gihigugma tika"], ["Javanês", "Aku tresna karo kowe"], ["Sundanês", "Abdi bogoh ka anjeun"], ["Tâmil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarês", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malaiala", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Marathi", "मी तुझ्यावर प्रेम करतो"], ["Assamês", "মই তোমাক ভাল পাওঁ"], ["Odia", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ"], ["Caxemira", "Bi chus chukh pyar"], ["Tadjique", "Ман туро дӯст медорам"], ["Uzbeque", "Men seni sevaman"], ["Turcomeno", "Men seni söýýärin"], ["Tártaro", "Мин сине яратам"], ["Uigur", "مەن سىزنى ياخشى كۆرىمەن"], ["Aymara", "Nayax jumar munasma"], ["Quéchua", "Kuyayki"], ["Guarani", "Rohayhu"], ["Maori", "Aroha ahau ki a koe"], ["Samoano", "Ou te alofa ia te oe"], ["Tonganês", "ʻOku ou ʻofa atu"], ["Fijiano", "Au domoni iko"], ["Taitiano", "Ua here vau ia oe"], ["Inuktitut", "ᓇᒡᓕᒋᕙᒋᑦ"], ["Groenlandês", "Asavakkit"], ["Latim", "Te amo"]];
+const messages=[
+"“Eu escolheria você em qualquer idioma, em qualquer versão da vida.”",
+"“Tenho orgulho de você, das suas conquistas e da pessoa que está se tornando.”",
+"“Que Deus cuide de nós, dos nossos caminhos e de tudo aquilo que ainda vamos viver.”",
+"“Você é uma parte muito especial da minha história. Obrigado por existir, Ester.”",
+"“Meu amor por você não cabe em uma frase, nem em apenas 117 idiomas.”",
+"“Quero estar ao seu lado nas pequenas alegrias, nos sonhos e nos dias comuns.”",
+"“Nunca se esqueça do quanto você é especial e do quanto merece ser feliz.”"
+];
+let phraseIndex=0,messageIndex=0;
+function showPhrase(){const item=translations[phraseIndex++%translations.length];document.getElementById('phrase').textContent=item[1];document.getElementById('language').textContent=item[0].toLocaleUpperCase('pt-BR')}
+function showMessage(){document.getElementById('message').textContent=messages[messageIndex++%messages.length]}
+document.getElementById('next').onclick=showPhrase;document.getElementById('messageBtn').onclick=showMessage;
+if(window.THREE){
+const host=document.getElementById('stage'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0,10);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);host.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,1.4));const light=new THREE.PointLight(0xffb8d8,2.3,30);light.position.set(3,4,6);scene.add(light);
+const flower=new THREE.Group();scene.add(flower);
+const count=22186,positions=new Float32Array(count*3),colors=new Float32Array(count*3);
+for(let i=0;i<count;i++){const t=Math.random()*Math.PI*2,petal=Math.pow(Math.abs(Math.sin(5*t/2)),1.4),r=.25+2.65*petal*Math.sqrt(Math.random()),w=(Math.random()-.5)*.17;positions[i*3]=Math.cos(t)*(r+w);positions[i*3+1]=Math.sin(t)*(r+w)*.82;positions[i*3+2]=(Math.random()-.5)*.7+Math.sin(t*5)*.10;const m=Math.random();colors[i*3]=1;colors[i*3+1]=.38+m*.36;colors[i*3+2]=.62+m*.28}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+flower.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.025,vertexColors:true,transparent:true,opacity:.88,depthWrite:false})));
+for(let layer=0;layer<3;layer++)for(let i=0;i<18;i++){const a=i/18*Math.PI*2+layer*.13,p=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshStandardMaterial({color:[0xf6a6c6,0xe887b1,0xffc6dc][layer],roughness:.55,transparent:true,opacity:.46}));const r=layer===0?.72:layer===1?1.18:1.72;p.position.set(Math.cos(a)*r*.52,Math.sin(a)*r*.52,layer*.12);p.scale.set(layer===0?.75:.92,layer===0?.42:.53,.10);p.rotation.z=a;flower.add(p)}
+const core=new THREE.Mesh(new THREE.SphereGeometry(.38,28,20),new THREE.MeshStandardMaterial({color:0xffd17c,emissive:0x6a2b3e,roughness:.4}));core.position.z=.5;flower.add(core);
+const stars=new THREE.Group();scene.add(stars);for(let i=0;i<120;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.025,7,7),new THREE.MeshBasicMaterial({color:0xffd6e8}));s.position.set((Math.random()-.5)*8,(Math.random()-.5)*7,(Math.random()-.5)*2);stars.add(s)}
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
+let down=false,px=0,py=0,rx=0,ry=0;renderer.domElement.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY});window.addEventListener('pointerup',()=>down=false);renderer.domElement.addEventListener('pointermove',e=>{if(down){ry+=(e.clientX-px)*.006;rx+=(e.clientY-py)*.004;px=e.clientX;py=e.clientY}});
+function animate(t){requestAnimationFrame(animate);flower.rotation.z+=.0011;flower.rotation.y=Math.sin(t*.0003)*.10+ry;flower.rotation.x=Math.sin(t*.0002)*.07+rx;stars.rotation.z-=.00012;renderer.render(scene,camera)}animate(0)
+}else{document.getElementById('stage').innerHTML='<p style="padding:50px 20px;color:#f5c5dc">Ative a internet para carregar a flor 3D.</p>'}
+let audioCtx=null,playing=false,timer=null,step=0;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
+function playNote(){if(!playing||!audioCtx)return;const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[step++%notes.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+1.05);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.1);timer=setTimeout(playNote,520)}
+document.getElementById('music').onclick=async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;document.getElementById('music').textContent=playing?'♫ Pausar música':'♫ Tocar música';document.getElementById('musicState').textContent=playing?'Uma melodia suave está tocando ♡':'Música pausada';if(playing)playNote();else clearTimeout(timer)};
+</script></body></html>
